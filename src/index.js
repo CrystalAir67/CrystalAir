@@ -70,14 +70,6 @@ client.on(Events.InteractionCreate,async i=>{
       new ButtonBuilder().setLabel(`Buy #${p.id}`).setStyle(ButtonStyle.Link).setURL(p.hub_url))));
     return i.reply({embeds:[e],components});
   }
-  if (cmd==='apply') {
-    const about=i.options.getString('about',true);
-    const r=db.prepare('INSERT INTO applications(discord_id,message) VALUES(?,?)').run(i.user.id,about);
-    const e=new EmbedBuilder().setColor(0xFEE75C).setTitle('Seller application received')
-      .setDescription(about).addFields({name:'Applicant',value:`<@${i.user.id}>`},{name:'Application ID',value:String(r.lastInsertRowid)});
-    await i.reply({ephemeral:true,content:`Application #${r.lastInsertRowid} submitted for staff review.`});
-    return i.channel?.send({embeds:[e]}).catch(()=>{});
-  }
   if (cmd==='product-add') {
     const u=db.prepare('SELECT * FROM users WHERE discord_id=?').get(i.user.id);
     if (!u) return i.reply({ephemeral:true,content:'Verify your Roblox account with /verify first.'});
@@ -101,8 +93,7 @@ client.on(Events.InteractionCreate,async i=>{
        {name:'All products',value:String(count('SELECT COUNT(*) n FROM products')),inline:true},
        {name:'Approved',value:String(count("SELECT COUNT(*) n FROM products WHERE status='approved'")),inline:true},
        {name:'Pending',value:String(count("SELECT COUNT(*) n FROM products WHERE status='pending'")),inline:true},
-       {name:'Verified users',value:String(count('SELECT COUNT(*) n FROM users')),inline:true},\n       {name:'Approved sellers',value:String(count('SELECT COUNT(*) n FROM sellers')),inline:true},
-       {name:'Seller applicants',value:String(count("SELECT COUNT(*) n FROM applications WHERE status='pending'")),inline:true}
+       {name:'Verified users',value:String(count('SELECT COUNT(*) n FROM users')),inline:true}
       ).setFooter({text:'Sales and revenue require a signed purchase webhook from your hub.'});
     return i.reply({ephemeral:true,embeds:[e]});
   }
