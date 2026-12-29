@@ -101,7 +101,7 @@ client.on(Events.InteractionCreate,async i=>{
        {name:'All products',value:String(count('SELECT COUNT(*) n FROM products')),inline:true},
        {name:'Approved',value:String(count("SELECT COUNT(*) n FROM products WHERE status='approved'")),inline:true},
        {name:'Pending',value:String(count("SELECT COUNT(*) n FROM products WHERE status='pending'")),inline:true},
-       {name:'Verified users',value:String(count('SELECT COUNT(*) n FROM users')),inline:true},
+       {name:'Verified users',value:String(count('SELECT COUNT(*) n FROM users')),inline:true},\n       {name:'Approved sellers',value:String(count('SELECT COUNT(*) n FROM sellers')),inline:true},
        {name:'Seller applicants',value:String(count("SELECT COUNT(*) n FROM applications WHERE status='pending'")),inline:true}
       ).setFooter({text:'Sales and revenue require a signed purchase webhook from your hub.'});
     return i.reply({ephemeral:true,embeds:[e]});
