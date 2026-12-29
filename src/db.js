@@ -15,11 +15,5 @@ CREATE TABLE IF NOT EXISTS products (
   seller_discord_id TEXT NOT NULL, hub_url TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'pending', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-CREATE TABLE IF NOT EXISTS sellers (discord_id TEXT PRIMARY KEY, approved_at TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS applications (
-  id INTEGER PRIMARY KEY AUTOINCREMENT, discord_id TEXT NOT NULL,
-  message TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending',
-  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
 `);
 module.exports = db;
