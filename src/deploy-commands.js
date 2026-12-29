@@ -14,6 +14,11 @@ const commands = [
     .addNumberOption(o => o.setName('price').setDescription('Price').setRequired(true).setMinValue(0))
     .addStringOption(o => o.setName('category').setDescription('Category').setRequired(true))
     .addStringOption(o => o.setName('hub-url').setDescription('HTTPS purchase page on your hub').setRequired(true)),
+  new SlashCommandBuilder().setName('seller-review').setDescription('Approve or reject a seller application.')
+    .addIntegerOption(o => o.setName('application-id').setDescription('Application ID').setRequired(true))
+    .addStringOption(o => o.setName('decision').setDescription('Decision').setRequired(true)
+      .addChoices({name:'Approve',value:'approved'},{name:'Reject',value:'rejected'}))
+    .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild),
   new SlashCommandBuilder().setName('product-review').setDescription('Approve or reject a product.')
     .addIntegerOption(o => o.setName('product-id').setDescription('Product ID').setRequired(true))
     .addStringOption(o => o.setName('decision').setDescription('Decision').setRequired(true)
