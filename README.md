@@ -1,6 +1,6 @@
 # AeroMarket
 
-AeroMarket is a Discord marketplace bot. Discord is used to browse products and manage sellers; the **Purchase** buttons send buyers to your own hub checkout pages. Roblox accounts are linked through a one-time code entered inside your Roblox experience.
+AeroMarket is a Discord marketplace bot. Discord is used to browse products and manage product listings; the **Purchase** buttons send buyers to your own hub checkout pages. Roblox accounts are linked through a one-time code entered inside your Roblox experience.
 
 ## Requirements
 - Node.js 20+
@@ -28,7 +28,6 @@ Invite the bot with bot and applications.commands scopes. Give it Send Messages,
 - /verify — create a one-time game verification code
 - /profile [user] — view linked Roblox account
 - /products [search] — browse approved listings with hub purchase links
-- /apply about — submit seller application
 - /product-add — submit product (requires linked Roblox account)
 - /product-review — staff approval/rejection
 - /analytics and /manage — staff marketplace overview
@@ -37,5 +36,4 @@ Invite the bot with bot and applications.commands scopes. Give it Send Messages,
 - Set STAFF_ROLE_IDS to comma-separated staff role IDs. Manage Server permission is also accepted.
 - The current product button redirects to the stored HTTPS hub URL. Use a product-specific checkout URL for each listing.
 - This starter does not claim that a redirect is a sale. To track actual orders, revenue, refunds and seller payouts, integrate a signed server-to-server webhook from your hub after checkout.
-- Seller application records are stored in SQLite. Configure a private staff review channel before launch; this starter posts an application in the channel where /apply is run.
 - Add rate limiting, backups, monitoring, privacy/retention notices and stronger operational controls before a public launch.
